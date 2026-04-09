@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemma4 Chat</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 1rem; }
+      h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+
+      .controls { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+      select, button, input { font-size: 0.9rem; padding: 0.4rem 0.6rem; border: 1px solid #ccc; border-radius: 4px; }
+      button { cursor: pointer; background: #333; color: #fff; border: none; }
+      button:disabled { opacity: 0.5; cursor: default; }
+
+      .progress { width: 100%; height: 6px; background: #eee; border-radius: 3px; margin-bottom: 1rem; overflow: hidden; }
+      .progress-bar { height: 100%; width: 0%; background: #4a9; transition: width 0.2s; }
+
+      #status { font-size: 0.8rem; color: #666; margin-bottom: 1rem; }
+
+      .chat { display: flex; gap: 0.5rem; margin-bottom: 1rem; align-items: stretch; }
+      .chat textarea {
+        flex: 1;
+        font-family: inherit;
+        font-size: 0.9rem;
+        padding: 0.4rem 0.6rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        resize: none;
+        min-height: 2.4rem;
+        max-height: 12rem;
+        overflow-y: auto;
+        line-height: 1.4;
+      }
+
+      .media { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap; align-items: center; }
+      .media label { font-size: 0.8rem; color: #666; }
+      .media input[type="file"] { font-size: 0.8rem; }
+
+      #output {
+        white-space: pre-wrap;
+        background: #f5f5f5;
+        padding: 1rem;
+        border-radius: 4px;
+        min-height: 120px;
+        max-height: 50vh;
+        overflow-y: auto;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Gemma4 Chat</h1>
+
+    <div class="controls">
+      <select id="model-select">
+        <option value="onnx-community/gemma-4-E2B-it-ONNX">E2B (~1.5GB)</option>
+        <option value="onnx-community/gemma-4-E4B-it-ONNX">E4B (~3GB)</option>
+      </select>
+      <button id="load-btn">ロード</button>
+    </div>
+
+    <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+    <div id="status">モデル未ロード</div>
+
+    <div class="media">
+      <label>画像: <input type="file" id="image-input" accept="image/*" disabled /></label>
+      <label>音声: <input type="file" id="audio-input" accept="audio/*" disabled /></label>
+      <button id="clear-media-btn" disabled>クリア</button>
+    </div>
+
+    <div class="chat">
+      <textarea id="user-input" rows="2" placeholder="メッセージを入力... (Cmd/Ctrl+Enterで送信)" disabled></textarea>
+      <button id="send-btn" disabled>送信</button>
+    </div>
+
+    <div id="output"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
